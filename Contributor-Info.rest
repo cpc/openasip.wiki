@@ -1,6 +1,7 @@
 Information and guidelines for people contributing code back to TCE.
 
-= TCE coding style =
+TCE coding style
+================
 
 There used to be a huge coding style manual all TCE developers slavishly and humbly followed :P Nowadays, as there is plenty of code, the easiest way is to just match the style of the existing code. 
 
@@ -15,8 +16,7 @@ In case of emacs, you should use the stroustrup style.
 
 Example .emacs:
 
-{{{
-
+```
 (defun my-c-mode-common-hook ()
   (c-set-style "stroustrup")
   ;; other customizations can go here
@@ -27,12 +27,12 @@ Example .emacs:
 (setq-default indent-tabs-mode nil)
 
 (add-to-list 'auto-mode-alist '("\\.icc$" . c++-mode))
-
-}}}
+```
 
 This setups the "stroustrup" style for C/C++ code and makes emacs detect the .icc files (inline C++ definitions in TCE) as C++ files.
 
-= TCE Test Suite =
+TCE Test Suite
+==============
 
 The TCE test suite includes both fine grained unit tests and "systemtests" that test the command line interfaces of the tools using test scripts. In case you want to contribute code for TCE, you should ensure your modifications pass the test suite before submitting the patch/committing. In addition, if you add a new feature, you should include a system test (actually an integration test), some unit tests, or preferably both, with your merge request.
 
@@ -42,7 +42,8 @@ We have a commit policy which does not allow commiting any code that does not pa
 
 '''Note:''' Use '-c' in case you do not want to 'make clean' first. That is, to use previously compiled files in your source tree.
 
-== Debugging a failed test ==
+Debugging a failed test
+=======================
 
 In case the compile test fails with system test errors (sys tests, long tests, longlong tests), the corresponding systemtest directory (''systemtest'', ''systemtest_long'' and ''systemtest_longlong'') contains a ''difference.txt'' file which shows the differences to  the expected output. 
 
@@ -52,7 +53,7 @@ The ''systemtest.py'' test script uses '.testdesc' files to load the test inform
 
 For example, ''systemtest/bintools/Compiler/tcetest_sp_init.sh'':
 
-{{{
+```
 #!/bin/sh                                                                                                                                                                                                                                                                      
 ### TCE TESTCASE                                                                                                                                                                                                                                                               
 ### title: Initialization of the stack pointer to a custom value                                                                                                                                                                                                               
@@ -72,9 +73,7 @@ tcecc -llwpr $src -O0 -a $mach -o $program --init-sp 0x0000fff8
 tcedisasm -s $mach $program | head -n10 | grep -c 65528
 
 rm -f $program
-}}}
-
-
+```
 
 The expected output (and input, in case it's  a console program reading from stdin) are stored in subdirs named after the .testdesc file (e.g. ''MyTest.testdesc'' has ''MyTest'' input/output subdir) 
 with files named ''1_mytest.txt'' and ''1_output.txt'' for the input and output, respectively.
