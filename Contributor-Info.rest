@@ -1,5 +1,10 @@
 Information and guidelines for people contributing code back to TCE.
 
+Developer Tips
+================
+
+Setting environment variable 'TCE_DEVEL_MODE=1' causes the search paths to be pointed to the build dir locations, which means you can run binaries from their build directories, saving the installation steps. By default, TCE programs search only for their files etc. only from the installation locations, thus likely fail at some point in case 'make install' has not been executed.
+
 TCE coding style
 ================
 
